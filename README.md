@@ -6,6 +6,9 @@ Project ASP.NET Core MVC không sử dụng database, được tạo bằng lệ
 dotnet new mvc -n Baithi -f net8.0
 ```
 
+- **GitHub Repo:** https://github.com/khangnh2005/Baithi
+- **Live Vercel URL:** https://baithi-seven.vercel.app/
+
 ## Chạy thử ở local
 
 ```powershell
@@ -19,23 +22,20 @@ dotnet build -c Release
 dotnet publish -c Release -o ./publish
 ```
 
-## Cấu hình GitHub Actions CI/CD (FTP Hosting)
+## Cấu hình GitHub Actions CI/CD (Vercel Container Deploy)
 
-Workflow nằm tại `.github/workflows/deploy.yml`, tự động chạy mỗi khi push lên nhánh `main` (hoặc chạy thủ công qua `workflow_dispatch`).
+Workflow nằm tại `.github/workflows/deploy.yml`, tự động chạy mỗi khi push lên nhánh `main` (hoặc chạy thủ công qua `workflow_dispatch`):
+1. Restore, build (`Release`) và publish ứng dụng .NET 8.0.
+2. Gọi Deploy Hook (`VERCEL_DEPLOY_HOOK`) để Vercel tự động build container từ `Dockerfile.vercel` (`vercel.json`: `"framework": "container"`) và triển khai bản Production.
 
-Trong repo GitHub, vào **Settings → Secrets and variables → Actions → New repository secret** và thêm các biến sau:
+Trong repo GitHub, vào **Settings → Secrets and variables → Actions → New repository secret** và thêm:
 
-| Secret Name | Bắt buộc | Mô tả | Ví dụ (Somee.com) |
-| --- | --- | --- | --- |
-| `FTP_SERVER` | Có | Địa chỉ FTP server | `ftp.somee.com` |
-| `FTP_USERNAME` | Có | Tài khoản FTP | `ten_tai_khoan` |
-| `FTP_PASSWORD` | Có | Mật khẩu FTP | `mat_khau_ftp` |
-| `FTP_SERVER_DIR` | Tùy chọn | Thư mục gốc trên hosting (mặc định `./`) | `/www.tenweb.somee.com/` |
+| Secret Name | Bắt buộc | Mô tả |
+| --- | --- | --- |
+| `VERCEL_DEPLOY_HOOK` | Có | URL Deploy Hook từ Vercel (**Settings → Git → Deploy Hooks**) |
 
 ## Push lên GitHub
 
 ```powershell
-git remote add origin https://github.com/<github-username>/Baithi.git
-git branch -M main
 git push -u origin main
 ```
