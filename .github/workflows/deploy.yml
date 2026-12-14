@@ -1,4 +1,4 @@
-name: CI/CD Deploy ASP.NET Core MVC to FTP Hosting
+name: CI/CD Deploy ASP.NET Core MVC to Vercel
 
 on:
   push:
@@ -28,11 +28,11 @@ jobs:
       - name: Publish project
         run: dotnet publish --no-build --configuration Release --output ./publish
 
-      - name: Deploy to FTP Hosting
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./publish/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+      - name: Trigger Vercel Production Deploy
+        run: |
+          if [ -z "${{ secrets.VERCEL_DEPLOY_HOOK }}" ]; then
+            echo "Missing VERCEL_DEPLOY_HOOK secret in GitHub Settings -> Secrets and variables -> Actions"
+            exit 1
+          fi
+          curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+          echo ""

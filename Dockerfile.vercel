@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY Baithi.csproj ./
+RUN dotnet restore
+COPY . .
+RUN dotnet publish Baithi.csproj -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+EXPOSE 80
+CMD ["sh", "-c", "exec dotnet Baithi.dll --urls http://0.0.0.0:${PORT:-80}"]
