@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold">Bài thi ASP.NET Core MVC (.NET 8.0) - CI/CD GitHub Actions</h1>
+    <p class="lead mt-3">Ứng dụng mẫu không sử dụng database, tự động build và deploy lên hosting khi push lên nhánh <code>main</code>.</p>
+    <hr class="my-4" />
+    <div class="card mx-auto" style="max-width: 540px;">
+        <div class="card-body">
+            <h5 class="card-title">Thông tin môi trường</h5>
+            <p class="card-text mb-1">
+                <strong>Runtime:</strong> @System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription
+            </p>
+            <p class="card-text mb-1">
+                <strong>OS:</strong> @System.Runtime.InteropServices.RuntimeInformation.OSDescription
+            </p>
+            <p class="card-text mb-0">
+                <strong>Thời gian server (UTC):</strong> @DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss")
+            </p>
+        </div>
+    </div>
+</div>
